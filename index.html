@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Wachtel | Portfólio</title>
+<style>
+:root{--azul:#1565c0;--bg:#f4f8ff;--text:#222;--card:#fff}
+body.dark{--bg:#0f172a;--text:#e5e7eb;--card:#1e293b}
+*{margin:0;padding:0;box-sizing:border-box} body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);scroll-behavior:smooth}
+header{position:fixed;top:0;width:100%;background:var(--azul);padding:15px;z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
+.menu{display:flex;gap:10px;flex-wrap:wrap}
+button{padding:8px 12px;border:none;border-radius:8px;cursor:pointer}
+section{max-width:1100px;margin:80px auto 20px;padding:30px;background:var(--card);border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+h1,h2{color:var(--azul);margin-bottom:15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{padding:15px;background:var(--bg);border-radius:12px}
+input,textarea{width:100%;padding:10px;margin:8px 0;border:1px solid #ccc;border-radius:8px}textarea{height:120px}
+footer{text-align:center;padding:20px}
+@media(max-width:700px){.menu{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div style="color:#fff;font-weight:bold">Fernando Wachtel</div>
+<div class="menu">
+<a href="#sobre">Sobre</a>
+<a href="#formacao">Formação</a>
+<a href="#portfolio">Portfólio</a>
+<a href="#contato">Contato</a>
+<button onclick="trocarTema()">Tema</button>
+</div>
+</nav>
+</header>
+<section id="sobre">
+<h1>Sobre Mim</h1>
+<p>Olá! Meu nome é Fernando Wachtel. Sou estudante do curso de Tecnologia em Ciência de Dados e moro em São Mateus do Sul - PR. Tenho interesse em tecnologia, análise de dados e programação.</p>
+<p>Nas horas vagas gosto de jogar poker por diversão e aprender novas ferramentas digitais.</p>
+</section>
+<section id="formacao">
+<h2>Formação</h2>
+<div class="grid">
+<div class="card"><strong>Graduação</strong><br>Tecnologia em Ciência de Dados</div>
+<div class="card"><strong>Curso</strong><br>Python</div>
+<div class="card"><strong>Curso</strong><br>Pacote Office</div>
+<div class="card"><strong>Idiomas</strong><br>Português nativo / Inglês básico</div>
+</div>
+</section>
+<section id="portfolio">
+<h2>Portfólio</h2>
+<div class="grid">
+<div class="card">Projeto acadêmico: análise de dados em Python.</div>
+<div class="card">Dashboard simples com planilhas e gráficos.</div>
+<div class="card">Automação básica de tarefas com Python.</div>
+</div>
+</section>
+<section id="contato">
+<h2>Contato</h2>
+<form id="formContato">
+<input type="text" id="nome" placeholder="Seu nome">
+<input type="email" id="email" placeholder="Seu e-mail">
+<textarea id="mensagem" placeholder="Digite sua mensagem"></textarea>
+<button type="submit">Enviar</button>
+</form>
+<p id="retorno"></p>
+</section>
+<footer>© 2026 Fernando Wachtel</footer>
+<script>
+function trocarTema(){document.body.classList.toggle('dark');}
+function emailValido(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)}
+document.getElementById('formContato').addEventListener('submit',function(e){e.preventDefault();
+let nome=document.getElementById('nome').value.trim();
+let email=document.getElementById('email').value.trim();
+let mensagem=document.getElementById('mensagem').value.trim();
+let retorno=document.getElementById('retorno');
+if(!nome||!email||!mensagem){retorno.innerText='Preencha todos os campos.';return;}
+if(!emailValido(email)){retorno.innerText='Digite um e-mail válido.';return;}
+retorno.innerText='Mensagem enviada com sucesso!';
+this.reset();
+});
+</script>
+</body>
+</html>
